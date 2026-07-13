@@ -1,0 +1,168 @@
+\documentclass[12pt,a4paper]{ctexart}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx,booktabs,geometry,fancyhdr}
+\usepackage{longtable,array}
+\usepackage{float,caption,indentfirst,placeins}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta,shapes.geometric}
+\usepackage{zhnumber}
+\usepackage{tocloft}
+\usepackage{etoolbox}
+\usepackage{listings}
+\usepackage{xcolor}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{booktabs}
+\usepackage{amsmath}
+\usepackage[hidelinks]{hyperref}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+% ===== 段落缩进与行距设置 =====
+\usepackage{indentfirst}
+\setlength{\parindent}{2em}
+\setlength{\parskip}{0pt}
+
+
+% ==================== 代码排版设置 ====================
+\usepackage{xcolor}
+\usepackage{listings}
+
+\lstset{
+    language=Python,
+    basicstyle=\ttfamily\fontsize{6.2pt}{7.4pt}\selectfont,
+    keywordstyle=\color{blue}\bfseries,
+    commentstyle=\color{teal!70!black},
+    stringstyle=\color{purple!70!black},
+    showstringspaces=false,
+    breaklines=true,
+    breakatwhitespace=false,
+    columns=fullflexible,
+    keepspaces=true,
+    tabsize=4,
+    frame=none,
+    numbers=none,
+    xleftmargin=0em,
+    xrightmargin=0em,
+    aboveskip=0.5em,
+    belowskip=0.5em
+}
+% ===== 公式上下间距设置，避免公式之间太松 =====
+\AtBeginDocument{
+  \setlength{\abovedisplayskip}{5pt}
+  \setlength{\belowdisplayskip}{5pt}
+  \setlength{\abovedisplayshortskip}{3pt}
+  \setlength{\belowdisplayshortskip}{3pt}
+}
+
+% ===== 表格标题间距设置 =====
+\usepackage{caption}
+\captionsetup[table]{font=small,skip=4pt}
+\captionsetup[figure]{font=small,skip=4pt}
+
+% ===== 自定义问题内小标题格式 =====
+\newcommand{\modelpara}[1]{%
+  \par\vspace{0.4em}
+  \noindent\textbf{#1}\par
+  \vspace{0.2em}
+}
+
+% ===== 页面边距 =====
+\geometry{
+  a4paper,
+  left=3.0cm,
+  right=2.5cm,
+  top=3.0cm,
+  bottom=3.0cm
+}
+
+% ===== 避免页面为了对齐底部而强行拉大行距 =====
+\raggedbottom
+
+% ===== 正文行距和段落缩进 =====
+\linespread{1.18}
+\setlength{\parindent}{2em}
+\setlength{\parskip}{0pt}
+
+% ===== 章节标题后的第一段也缩进 =====
+\usepackage{indentfirst}
+
+% ===== 公式上下间距 =====
+\AtBeginDocument{
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}
+  \setlength{\abovedisplayshortskip}{4pt plus 1pt minus 1pt}
+  \setlength{\belowdisplayshortskip}{4pt plus 1pt minus 1pt}
+}
+
+% ===== 图表与正文间距 =====
+\setlength{\textfloatsep}{8pt plus 2pt minus 2pt}
+\setlength{\floatsep}{8pt plus 2pt minus 2pt}
+\setlength{\intextsep}{6pt plus 2pt minus 2pt}
+
+% ===== 页码设置 =====
+\pagestyle{fancy}
+\fancyhf{}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0pt}
+
+% ===== 图表标题格式 =====
+\captionsetup{
+  font=small,
+  labelfont=bf,
+  labelsep=quad
+}
+
+% ===== 问题内部小标题格式 =====
+\renewcommand{\modelpara}[1]{%
+  \par\vspace{0.4em}
+  \noindent\textbf{#1}\par
+  \vspace{0.2em}
+}
+%==================== 一级标题改为中文数字 ====================
+\usepackage{zhnumber}
+
+\renewcommand{\thesection}{\zhnumber{\arabic{section}}}
+\renewcommand{\thesubsection}{\arabic{section}.\arabic{subsection}}
+\renewcommand{\thesubsubsection}{\arabic{section}.\arabic{subsection}.\arabic{subsubsection}}
+
+\ctexset{}
+%===========================================================
+%==================== 目录虚线设置 ====================
+\usepackage{tocloft}
+
+% 一级标题也加虚线
+\renewcommand{\cftsecleader}{\cftdotfill{\cftdotsep}}
+
+% 二级标题保持虚线
+\renewcommand{\cftsubsecleader}{\cftdotfill{\cftdotsep}}
+
+% 三级标题也加虚线，如果目录显示到三级可用
+\renewcommand{\cftsubsubsecleader}{\cftdotfill{\cftdotsep}}
+%====================================================
+
+%==================== 取消参考文献自动标题 ====================
+\usepackage{etoolbox}
+\patchcmd{\thebibliography}{\section*{\refname}}{}{}{}
+%============================================================
+
+%==================== 附录代码格式设置 ====================
+% 代码样式已在导言区统一设置。
+\renewcommand{\lstlistingname}{程序}
+\renewcommand{\lstlistlistingname}{程序目录}
+%==========================================================
+\usepackage{hyperref}
+
+\hypersetup{
+}
+
+\begin{document}
+
+
+\begin{center}
+    {\bfseries\fontsize{16}{20}\selectfont 民用客机爬升轨迹与燃油消耗的优化}
+\end{center}
+
+% \vspace{-2ex}
+
+\section*{\fontsize{15}{18}\selectfont 摘要}
+
